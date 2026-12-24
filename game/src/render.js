@@ -117,9 +117,16 @@ export function drawWorld(c, g, cam, view) {
     for (let i = 0; i < 130; i++) { const x = (i * 197 + t * 620) % w, y = (i * 149 + t * 880) % h; c.moveTo(x, y); c.lineTo(x - 7, y + 24); }
     c.stroke();
   }
-  for (const f of g.fireworks) for (const s of f.sparks) {
-    c.fillStyle = f.color; c.globalAlpha = Math.max(0, 1 - f.age / 1.6);
-    c.beginPath(); c.arc(f.x + s.vx * f.age, f.y + s.vy * f.age + 90 * f.age * f.age, 4, 0, 7); c.fill();
+  for (const f of g.fireworks) {
+    c.strokeStyle = f.color; c.lineWidth = 3;
+    for (const s of f.sparks) {
+      const x = f.x + s.vx * f.age, y = f.y + s.vy * f.age + 90 * f.age * f.age;
+      c.globalAlpha = Math.max(0, 1 - f.age / 1.6);
+      c.beginPath(); c.moveTo(x - s.vx * 0.09, y - s.vy * 0.09); c.lineTo(x, y); c.stroke();
+      c.fillStyle = '#ffffff'; c.beginPath(); c.arc(x, y, 3.4, 0, 7); c.fill();
+    }
+    c.globalAlpha = 0.9; c.fillStyle = f.color;
+    c.beginPath(); c.arc(f.x, f.y + 90 * f.age * f.age, 7, 0, 7); c.fill();
   }
   c.globalAlpha = 1;
 }
